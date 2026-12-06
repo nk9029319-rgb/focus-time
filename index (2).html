@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6558e9"><meta name="description" content="Focus Time: custom routines, focus timer and mini game.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<title>Focus Time</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="brand"><span class="logo">◷</span><div><b>Focus Time</b><small>Plan. Focus. Achieve.</small></div></div><div id="clock"></div></header>
+<main>
+<section id="home" class="screen active">
+ <p class="eyebrow">YOUR PRODUCTIVITY SPACE</p><h1>Welcome back 👋</h1><p class="muted">Let's make today productive.</p>
+ <article class="hero"><small>TODAY'S PROGRESS</small><strong id="percent">0%</strong><div class="track"><i id="progress"></i></div><small id="progressText">0 of 0 tasks completed</small></article>
+ <div class="tiles"><button data-page="routine"><span>📝</span><b>My Routine</b><small>Plan your day</small></button><button data-page="timer"><span>⏱️</span><b>Focus Timer</b><small>Manage your time</small></button><button data-page="focus"><span>🎯</span><b>Focus Mode</b><small>Stay on track</small></button><button data-page="game"><span>🧩</span><b>Mini Game</b><small>Refresh your mind</small></button></div>
+ <h2>Today's tasks</h2><div id="homeTasks" class="card empty">No tasks yet. Create your routine!</div>
+</section>
+<section id="routine" class="screen">
+ <div class="sectionhead"><div><p class="eyebrow">YOUR PERSONAL PLAN</p><h1>My Routine</h1></div><button id="addTask" class="primary">＋ Add task</button></div>
+ <label class="field">Choose date<input id="routineDate" type="date"></label>
+ <div class="card"><div class="row"><b id="dayTitle">Daily routine</b><small id="dayCount" class="muted">0 tasks</small></div><div class="track"><i id="dayProgress"></i></div><div id="taskList" class="empty">Nothing planned yet. Add tasks to build your routine.</div></div>
+ <form id="taskForm" class="card hidden">
+  <div class="row"><h2 id="formTitle">Add a task</h2><button type="button" id="closeForm" class="iconbtn">×</button></div>
+  <label class="field">Task name<input id="taskName" required maxlength="100" placeholder="e.g. Study Mathematics"></label>
+  <div class="two"><label class="field">Start time<input id="taskStart" type="time" required value="09:00"></label><label class="field">End time<input id="taskEnd" type="time" required value="10:00"></label></div>
+  <label class="field">Notes (optional)<textarea id="taskNotes" rows="3" maxlength="300" placeholder="Task details"></textarea></label><button class="primary full">Save task</button>
+ </form>
+ <p class="muted tiny">Routine data is stored on this device. Export it regularly if it is important.</p>
+</section>
+<section id="timer" class="screen">
+ <p class="eyebrow">TIME MANAGEMENT</p><h1>Focus Timer</h1><article class="card center"><small class="eyebrow">TIME REMAINING</small><div id="countdown" class="countdown">25:00</div>
+ <div class="two"><label class="field">Minutes<input id="minutes" type="number" min="0" max="999" value="25"></label><label class="field">Seconds<input id="seconds" type="number" min="0" max="59" value="0"></label></div>
+ <div class="actions"><button id="startTimer" class="primary">▶ Start</button><button id="pauseTimer" class="secondary" disabled>Ⅱ Pause</button><button id="resetTimer" class="secondary">↺ Reset</button></div><p id="timerStatus" class="muted tiny">Ready to focus</p></article>
+ <article id="alarmBox" class="alarm hidden"><h2>🔔 Time is up!</h2><p>Ringtone is repeating. Stop it when you're ready.</p><button id="stopAlarm" class="danger full">■ STOP RINGTONE</button></article>
+ <p class="muted tiny">Keep this app open for the most reliable browser alarm. Browser background playback is not guaranteed after the app is closed or suspended.</p>
+</section>
+<section id="focus" class="screen">
+ <p class="eyebrow">DISTRACTION FREE</p><h1>Focus Mode</h1><article class="card center"><div class="bigemoji">🎯</div><h2 id="focusHeading">Find your flow</h2><label class="field">Current task<input id="focusTask" placeholder="What are you working on?"></label><div id="focusCountdown" class="countdown smallcount">25:00</div><button id="focusToggle" class="primary full">Enter Focus Mode</button><p class="muted tiny">Use the timer to keep your focus session on track.</p></article>
+</section>
+<section id="game" class="screen">
+ <p class="eyebrow">BRAIN BREAK</p><h1>Number Memory 🧠</h1><article class="card center"><p class="muted">Remember the number and enter it after it disappears.</p><div class="numberbox"><strong id="numberDisplay">Ready?</strong><small id="gameHint">Press start to play</small></div><p>Level <b id="level">1</b> · Score <b id="score">0</b></p><input id="answer" type="number" placeholder="Your answer" disabled><button id="submitAnswer" class="primary full" disabled>Submit answer</button><button id="startGame" class="secondary full">Start game</button></article>
+</section>
+</main>
+<nav><button data-page="home" class="selected">⌂<small>Home</small></button><button data-page="routine">📝<small>Routine</small></button><button data-page="timer">⏱️<small>Timer</small></button><button data-page="focus">🎯<small>Focus</small></button><button data-page="game">🧩<small>Game</small></button></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
